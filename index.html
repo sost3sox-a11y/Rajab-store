@@ -35,7 +35,7 @@ let sel='';
 const pic=(u,n)=>/^https:\/\//.test(u||'')?`<span class="ph"><img loading="lazy" src="${esc(u)}" alt="${esc(n)}"></span>`:'<span class="ph">🍽️</span>';
 function go(x,c){s=x;if(c!==undefined){if(x=='item')sel=c;else cat=c}draw();scrollTo(0,0)}
 function add(i,n){cart[i]=Math.min((cart[i]||0)+n,50);if(cart[i]<1)delete cart[i];draw()}
-function send(){if(!count())return;if(!tg?.initData){alert('افتح المتجر من زر البوت لإرسال الطلب');return}
+function send(){if(!count())return;if(!tg||!tg.platform||tg.platform==='unknown'){alert('افتح المتجر من زر البوت لإرسال الطلب');return}
 tg.sendData(JSON.stringify({i:Object.entries(cart)}))}
 const V={
 home:()=>`<div class="top"><div style="display:flex;gap:10px;align-items:center"><span class="logo">🛍</span><b>${esc(store)}</b></div><button class="pill" onclick="go('cart')">🛒 ${count()}</button></div><div class="hero"><i>🛍️</i><h1>اختر ما تحب<br>ونحن نجهّزه لك</h1><p>تصفّح الأقسام وأضف طلبك إلى السلة</p></div>${C.length?`<div class="card"><h2>الأقسام</h2><div class="g2">${C.map(([k,n])=>`<button class="card cat" onclick="go('list','${esc(k)}')"><span>${P.filter(p=>p[3]==k).length}</span>${esc(n)}</button>`).join('')}</div></div>`:'<p class="card">لا توجد أصناف بعد. أرسل /start في البوت لتحديث القائمة.</p>'}`,
